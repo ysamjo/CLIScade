@@ -783,8 +783,11 @@ function zeigeSprungmarke(slot) {
 function dauerText(ms) {
   const ganz = Math.max(0, Math.round(ms));
   if (ganz < 1000) return `${ganz} ms`;
-  if (ganz < 60000) return `${(ganz / 1000).toFixed(1).replace('.', ',')} s`;
-  return `${Math.floor(ganz / 60000)} min ${Math.round((ganz % 60000) / 1000)} s`;
+  // Auf Sekunden runden, bevor Minuten und Rest getrennt werden: sonst wird aus
+  // 119,7 s „1 min 60 s“ und aus 59,999 s „60,0 s“.
+  const sekunden = Math.round(ganz / 1000);
+  if (sekunden < 60) return `${(ganz / 1000).toFixed(1).replace('.', ',')} s`;
+  return `${Math.floor(sekunden / 60)} min ${sekunden % 60} s`;
 }
 
 function schlussHtml(status, exitCode, gestartet, nachricht) {
